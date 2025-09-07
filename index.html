@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зберігання даних</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+        }
+
+        .devices {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card img {
+            max-width: 80px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #0077b6;
+        }
+
+        .card p {
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .hidden {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #e3f2fd;
+            font-size: 0.9rem;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Зберігання даних</h1>
+        <p>Пристрої для збереження та доступу до інформації</p>
+    </header>
+
+    <main>
+        <section class="devices">
+            <div class="card hidden">
+                <img src="img/hdd.png" alt="Жорсткий диск">
+                <h2>Жорсткий диск (HDD)</h2>
+                <p>Магнітний носій для довготривалого зберігання великих обсягів даних.</p>
+            </div>
+
+            <div class="card hidden">
+                <img src="img/ssd.png" alt="SSD диск">
+                <h2>Твердотілий накопичувач (SSD)</h2>
+                <p>Швидкий пристрій зберігання даних на основі флеш-пам'яті без рухомих частин.</p>
+            </div>
+
+            <div class="card hidden">
+                <img src="img/usb.png" alt="Флешка">
+                <h2>Флеш-накопичувач</h2>
+                <p>Зручний портативний пристрій для перенесення та зберігання інформації.</p>
+            </div>
+
+            <div class="card hidden">
+                <img src="img/cd.png" alt="CD/DVD диск">
+                <h2>Оптичні диски (CD/DVD)</h2>
+                <p>Пристрої для зберігання даних у цифровому вигляді за допомогою лазерного зчитування.</p>
+            </div>
+
+            <div class="card hidden">
+                <img src="img/cloud.png" alt="Хмарне сховище">
+                <h2>Хмарні сховища</h2>
+                <p>Онлайн-сервіси (Google Drive, Dropbox) для зберігання та обміну файлами через Інтернет.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Проєкт з інформатики · 2025</p>
+    </footer>
+
+    <script>
+        // Анімація появи карточок при прокрутці
+        const cards = document.querySelectorAll('.card');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.2 });
+        cards.forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>
